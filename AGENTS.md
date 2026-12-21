@@ -20,6 +20,6 @@
 - 미리보기 서버(`scripts/dev.mjs`)는 모델 호출용 BAZE_API_KEY·BAZE_API_BASE 를 환경에서 읽어 Worker 에 넘긴다(값은 /tmp 에만 쓴다). 화살표는 같은 줄이면 위(꾸밈)·아래(서술) 호, 다른 줄이면 줄 사이 틈으로 지나간다.
 
 ## 배포(사용자와 정한 것)
-- 서버 겸 화면은 BAZE 에 `eng-grammer-prac` 이름으로 게시한다(주소 `eng-grammer-prac.baze.cloud`). 코드는 GitHub `sch-Anthony/eng-grammer-prac`(비공개 → 공개로 바꾸고 Pages 켜는 중).
+- 서버 겸 화면은 BAZE 에 `eng-grammer-prac` 이름으로 게시한다(주소 `eng-grammer-prac.baze.cloud`). 코드는 GitHub `sch-Anthony/eng-grammer-prac`(공개). 화면은 GitHub Pages `https://sch-anthony.github.io/eng-grammer-prac/`(`gh-pages` 브랜치).
 - github.io 화면은 정적 파일만이라 AI 분석을 위 BAZE 서버에 부른다: `src/js/config.js` 가 github.io 에서만 서버 주소를 붙이고, `worker/index.ts` 의 CORS 는 `wrangler.jsonc` 의 `PAGES_ORIGIN`(`https://sch-anthony.github.io`)만 허용한다. 키는 서버에만.
 - Pages 용 빌드는 `npm run build:pages`(상대 경로, `dist-pages`). 결과물은 `gh-pages` 브랜치에 올린다. 화면 코드를 바꾸면 두 곳 모두 다시 올릴 것.
