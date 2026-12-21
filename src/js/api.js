@@ -1,8 +1,10 @@
+import { API_BASE } from "./config.js";
+
 // 서버에 문장을 보내 정답(JSON)을 받아 온다. 실패하면 화면에 보여 줄 문구가 담긴 Error 를 던진다.
 export async function fetchAnswer(sentence) {
   let res;
   try {
-    res = await fetch("/api/analyze", {
+    res = await fetch(API_BASE + "/api/analyze", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ sentence }),

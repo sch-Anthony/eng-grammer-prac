@@ -1,7 +1,7 @@
 // Worker 공통 도구
 import type { Context } from "hono";
 
-export type Bindings = { DB: D1Database; ASSETS: Fetcher; BAZE_API_KEY?: string; BAZE_API_BASE?: string };
+export type Bindings = { DB: D1Database; ASSETS: Fetcher; BAZE_API_KEY?: string; BAZE_API_BASE?: string; PAGES_ORIGIN?: string };
 
 // 오류 응답을 한 줄로 만든다
 export const bad = (c: Context, message: string, status: 400 | 429 = 400) => c.json({ error: message }, status);
