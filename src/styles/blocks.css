@@ -1,0 +1,71 @@
+/* 단어 블록과 기호가 놓이는 종이(연습·결과 화면 공통) */
+.paper {
+  --grid: #e6ecf5;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 76px 10px;
+  padding: 88px 22px 68px;
+  background-color: var(--card);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+}
+
+.unit { display: inline-flex; align-items: stretch; gap: 1px; white-space: nowrap; }
+
+.tok {
+  position: relative;
+  min-height: 48px;
+  padding: 8px 12px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #8d9ab5;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #c9d2e3;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.tok.is-punct { min-width: 30px; padding: 8px 9px; color: var(--ink-soft); }
+.tok.is-sub { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.tok.is-verb { background: var(--hl); border-color: #b39600; }
+.is-interactive .tok { cursor: pointer; }
+.is-interactive .tok:hover { border-color: var(--ink); }
+.tok.is-start { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tok.is-picking { outline: 3px dashed var(--mod); outline-offset: 2px; background: #e6efff; }
+
+.paper .br { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; padding: 0 3px; font-size: 32px; background: none; border: 0; position: relative; }
+.is-interactive .br { cursor: pointer; border-radius: 6px; }
+.is-interactive .br:hover { background: #e6efff; }
+.br.is-start { background: #e6efff; outline: 3px solid currentColor; outline-offset: -2px; border-radius: 6px; }
+
+/* 채점 결과: 색 말고도 ✓ ✕ 와 점선으로 구분한다 */
+.tok.st-ok { border-color: var(--ok); box-shadow: 0 3px 0 var(--ok); }
+.tok.st-bad { border-color: var(--bad); box-shadow: 0 3px 0 var(--bad); }
+.tok.st-ok::after, .tok.st-bad::after, .br.st-ok::after, .br.st-bad::after {
+  position: absolute;
+  top: -10px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font: 700 11px/18px var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+.br.st-ok::after, .br.st-bad::after { top: 4px; right: -4px; width: 15px; height: 15px; font-size: 10px; line-height: 15px; }
+.tok.st-ok::after, .br.st-ok::after { content: "✓"; background: var(--ok); }
+.tok.st-bad::after, .br.st-bad::after { content: "✕"; background: var(--bad); }
+.tok.is-miss { border: 2px dashed var(--miss); box-shadow: 0 3px 0 #f3c690; }
+
+.arrows { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.arrow-hit { pointer-events: none; }
+.paper.is-interactive[data-tool="eraser"] .arrow-hit { pointer-events: stroke; cursor: pointer; }
+.arrow-label { font: 700 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }

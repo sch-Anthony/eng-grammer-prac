@@ -1,0 +1,8 @@
+/* 기호 모양: 주어 밑줄, 동사 형광펜, < > 와 / / (색이 없어도 모양으로 구분된다) */
+.mk-sub { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.mk-verb { background: linear-gradient(transparent 30%, var(--hl) 30% 92%, transparent 92%); padding: 0 2px; }
+
+.br { font-family: var(--serif); font-weight: 600; font-size: 1.25em; line-height: 1; padding: 0 2px; }
+.br-obj { color: var(--obj); }
+.br-mod { color: var(--mod); }
+.br-adv { color: var(--adv); }

@@ -5,21 +5,10 @@ CREATE TABLE IF NOT EXISTS rate_limit (
   window_start INTEGER NOT NULL
 );
 
--- 소유자가 /admin 에서 바꾸는 값(src/content.ts 의 settings). value 는 JSON. 없으면 content.ts 의 기본값.
-CREATE TABLE IF NOT EXISTS settings (
+-- 같은 문장을 다시 분석하지 않도록 정답을 저장해 두는 캐시
+CREATE TABLE IF NOT EXISTS analysis_cache (
   key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at TEXT
-);
-
--- _base 의 /admin 견본이 쓰는 문의 표. 새 템플릿은 자기 표로 바꾸거나 지운다(아직 배포 전일 때만).
-CREATE TABLE IF NOT EXISTS inquiry (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  code TEXT NOT NULL UNIQUE,
-  name TEXT NOT NULL,
-  contact TEXT NOT NULL,
-  message TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'new',
-  assignee TEXT NOT NULL DEFAULT '',
+  sentence TEXT NOT NULL,
+  result TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );

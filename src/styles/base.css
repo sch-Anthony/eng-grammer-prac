@@ -1,0 +1,57 @@
+/* 색·글꼴 같은 공통 값과 기본 모양 */
+:root {
+  --paper: #f4f7fb;
+  --card: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #4b5878;
+  --line: #d3dbe8;
+  --hl: #ffe14d;
+  --obj: #0e7490;
+  --mod: #1f5fd6;
+  --adv: #7a35d8;
+  --pred: #c0268f;
+  --ok: #15803d;
+  --bad: #d92d2d;
+  --miss: #e8780a;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 8px 20px 72px; }
+
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mod); outline-offset: 2px; }
+
+.top {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.step { padding: 3px 12px; border-radius: 0; color: var(--ink-soft); border: 1px solid transparent; }
+.step.is-now { color: var(--ink); font-weight: 700; border-color: var(--ink); }
+
+.stage[hidden] { display: none; }
+
+.btn { border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); padding: 9px 18px; border-radius: 0; font-weight: 600; }
+.btn:hover { background: #eaf0fa; }
+.btn-main { background: var(--ink); color: #fff; }
+.btn-main:hover { background: #24365f; }
+
+.msg { min-height: 1.6em; margin: 6px 0 0; color: var(--bad); font-size: 14px; }

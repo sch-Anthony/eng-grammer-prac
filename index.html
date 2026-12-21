@@ -3,38 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>BAZE 템플릿</title>
-    <meta name="description" content="" />
-    <meta property="og:title" content="BAZE 템플릿" />
-    <meta property="og:description" content="" />
-    <meta property="og:image" content="/og.jpg" />
-    <!-- Body face: Pretendard Variable, always. -->
+    <title>구문 연습장 · 영어 구문 분석 연습</title>
+    <meta name="description" content="영어 문장의 주어·동사·목적어·수식 관계를 직접 표시하고 정답과 비교하는 구문 분석 연습." />
+    <meta property="og:title" content="구문 연습장" />
+    <meta property="og:description" content="주어·동사·목적어·수식 관계를 직접 표시하고 정답과 비교하기." />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <!--
-      Second family (display / serif), exactly one per template. Two ways:
-
-      A. Google Fonts (OFL): keep the two preconnects below and add ONE stylesheet link with
-         display=swap and only the weights you use, e.g.
-         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400&display=swap" />
-         Korean: Noto Serif KR · Gowun Batang · Nanum Myeongjo · Hahmlet · Song Myung · Black Han Sans ·
-         Do Hyeon · Gothic A1 · IBM Plex Sans KR · Bagel Fat One · Gugi
-         Latin display for wordmarks / numerals: Inter Tight · Instrument Serif · Space Grotesk ·
-         Bebas Neue · Anton · JetBrains Mono · IBM Plex Mono
-
-      B. Self-hosted: put the woff2 under public/fonts/ with its license file beside it, declare
-         @font-face in src/styles.css with font-display: swap, and delete the two preconnects.
-
-      Then point the token at it in src/styles.css:
-         @theme static { --font-display: "Noto Serif KR", var(--font-body); }
-      and use it through `font-display` / `.display` only. check.mjs fails the build if a
-      declared family never loads, so the token must name a face this page actually links.
-    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/marks.css" />
+    <link rel="stylesheet" href="/src/styles/input.css" />
+    <link rel="stylesheet" href="/src/styles/blocks.css" />
+    <link rel="stylesheet" href="/src/styles/practice.css" />
+    <link rel="stylesheet" href="/src/styles/result.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="top">
+      <span class="brand">구문 연습장</span>
+      <ol class="steps" aria-label="진행 단계">
+        <li class="step is-now" data-step="input">1 입력</li>
+        <li class="step" data-step="practice">2 연습</li>
+        <li class="step" data-step="result">3 결과</li>
+      </ol>
+    </header>
+
+    <main>
+      <!-- 1단계: 문장 입력 -->
+      <section id="stage-input" class="stage">
+        <ul class="legend" aria-label="기호 설명">
+          <li><span class="mk-sub">밑줄</span> 주어</li>
+          <li><span class="mk-verb">형광펜</span> 동사</li>
+          <li><span class="br br-obj">( )</span> 목적어</li>
+          <li><span class="br br-mod">&lt; &gt;</span> 수식어</li>
+          <li><span class="br br-adv">/ /</span> 부사어</li>
+        </ul>
+
+        <form id="input-form" class="entry" novalidate>
+          <label for="sentence">영어 문장</label>
+          <textarea id="sentence" rows="3" lang="en" spellcheck="false" placeholder="영어 문장 입력"></textarea>
+          <p id="input-msg" class="msg" role="alert"></p>
+          <div class="entry-actions">
+            <button type="submit" class="btn btn-main" id="start-btn">분석 시작</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2단계: 기호 표시 연습 -->
+      <section id="stage-practice" class="stage" hidden>
+        <h2 class="stage-title">직접 표시</h2>
+        <div class="palette" id="palette" role="toolbar" aria-label="기호 팔레트">
+          <button type="button" class="tool" data-tool="subject" aria-pressed="true"><span class="mk-sub">주어</span><small>밑줄</small></button>
+          <button type="button" class="tool" data-tool="verb" aria-pressed="false"><span class="mk-verb">동사</span><small>형광펜</small></button>
+          <button type="button" class="tool" data-tool="obj" aria-pressed="false"><span class="br br-obj">( )</span><small>목적어</small></button>
+          <button type="button" class="tool" data-tool="mod" aria-pressed="false"><span class="br br-mod">&lt; &gt;</span><small>수식어</small></button>
+          <button type="button" class="tool" data-tool="adv" aria-pressed="false"><span class="br br-adv">/ /</span><small>부사어</small></button>
+          <button type="button" class="tool" data-tool="link" aria-pressed="false"><span class="pred-sample">동사⇢주어</span><small>서술 연결</small></button>
+          <button type="button" class="tool" data-tool="eraser" aria-pressed="false"><span>지우개</span><small>개별 삭제</small></button>
+          <button type="button" class="btn btn-small" id="reset-btn">전체 초기화</button>
+        </div>
+        <p class="hint" id="tool-hint"></p>
+        <div class="banner" id="practice-banner" role="status" hidden>
+          <span id="banner-text"></span>
+          <button type="button" class="btn btn-small" id="cancel-btn" hidden>취소</button>
+        </div>
+        <div id="practice-view" class="paper"></div>
+        <p class="note">동사: 정동사만 표시 (준동사 제외). 명사 앞 한 단어 수식어, 정도부사(very)는 표시하지 않음.</p>
+        <p class="answer-line" id="answer-line" role="status"></p>
+        <div class="bar">
+          <button type="button" class="btn" id="back-btn">새 문장 입력</button>
+          <button type="button" class="btn" id="retry-answer-btn" hidden>다시 불러오기</button>
+          <button type="button" class="btn btn-main" id="grade-btn" disabled>정답 준비 중…</button>
+        </div>
+      </section>
+
+      <!-- 3단계: 채점 결과와 정답·해석 -->
+      <section id="stage-result" class="stage" hidden>
+        <h2 class="stage-title">채점 결과</h2>
+        <div class="score" id="score-box"></div>
+        <ul class="status-legend" id="status-legend">
+          <li><span class="chip chip-ok">✓</span> 정답</li>
+          <li><span class="chip chip-bad">✕</span> 오답</li>
+          <li><span class="chip chip-miss">점선</span> 누락</li>
+        </ul>
+        <div class="view-toggle" id="view-toggle" hidden>
+          <button type="button" data-view="mine" aria-pressed="false">내 답안</button>
+          <button type="button" data-view="answer" aria-pressed="true">정답</button>
+        </div>
+        <div id="result-view" class="paper"></div>
+        <div id="explain-box" class="explain" hidden></div>
+        <div class="bar">
+          <button type="button" class="btn btn-main" id="reveal-btn">정답 + 해석 보기</button>
+          <button type="button" class="btn" id="again-btn">다시 풀기</button>
+          <button type="button" class="btn" id="new-btn">새 문장 입력</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
